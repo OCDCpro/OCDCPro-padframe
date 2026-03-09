@@ -43,8 +43,10 @@ set clocks [get_clocks $clock_port]
 
 # Input-only pads
 set clk_core_input_ports [get_ports { 
-  rst_n_PAD
-	input_PAD[*]
+  rst_PAD
+  uart_clk_PAD
+  uart_rx_PAD
+  spi_miso_PAD
 }] 
 
 set_input_delay -min 0 -clock $clocks $clk_core_input_ports
@@ -52,14 +54,25 @@ set_input_delay -max $input_delay_value -clock $clocks $clk_core_input_ports
 
 # Output-only pads
 set clk_core_output_ports [get_ports { 
-	output_PAD[*]
+ user_io_0_PAD
+ uart_tx_PAD
+ user_io_1_PAD
+ user_io_2_PAD
+ user_io_3_PAD
+ user_io_4_PAD
+ cs_1_PAD
+ cs_2_PAD
+ spi_mosi_PAD
+ spi_sclk_PAD
+ status_unlock_PAD
+ status_fault_PAD
+ status_busy_PAD
 }] 
 
 set_output_delay $output_delay_value -clock $clocks $clk_core_output_ports
 
 # Bidirectional pads
 set clk_core_inout_ports [get_ports { 
-	bidir_PAD[*]
 }] 
 
 set_input_delay -min 0 -clock $clocks $clk_core_inout_ports

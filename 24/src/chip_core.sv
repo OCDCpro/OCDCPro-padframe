@@ -3,37 +3,51 @@
 
 `default_nettype none
 
-module chip_core #(
-    parameter NUM_INPUT_PADS,
-    parameter NUM_OUTPUT_PADS,
-    parameter NUM_BIDIR_PADS,
-    parameter NUM_ANALOG_PADS
-    )(
-    input  logic clk,       // clock
-    input  logic rst_n,     // reset (active low)
-    
-    input  wire [NUM_INPUT_PADS-1 :0] input_in,   // Input value
-    output wire [NUM_OUTPUT_PADS-1:0] output_out, // Output value
+module chip_core (
+    input  wire rst,
+    input  wire sys_clk,
+    input  wire uart_clk,
+    output wire user_io_0,
+    input  wire uart_rx,
+    output wire uart_tx,
+    output wire user_io_1,
+    output wire user_io_2,
+    output wire user_io_3,
+    output wire user_io_4,
+    output wire cs_1,
+    output wire cs_2,
+    input  wire spi_miso,
+    output wire spi_mosi,
+    output wire spi_sclk,
+    output wire status_unlock,
+    output wire status_fault,
+    output wire status_busy
 );
 
-    // Set all bidir as output
+    reg [4:0] counter;
 
-
-    logic [NUM_INPUT_PADS-1:0] count;
-
-    always_ff @(posedge clk) begin
-        if (!rst_n) begin
-            count <= '0;
+    always @(posedge sys_clk or posedge rst) begin
+        if (rst) begin
+            counter <= 5'd0;
         end else begin
-            if (&input_in) begin
-                count <= count + 1;
-            end
+            counter <= counter + 5'd1;
         end
     end
-    
-    assign output_out = count;
 
+    assign user_io_0 = counter[0];
 
+    assign uart_tx = uart_rx;
+    assign user_io_1 = counter[1];
+    assign user_io_2 = counter[2];
+    assign user_io_3 = counter[3];
+    assign user_io_4 = counter[4];
+    assign cs_1 = 0;
+    assign cs_2 = 0;
+    assign spi_mosi = 0;
+    assign spi_sclk = 0;
+    assign status_unlock = 0;
+    assign status_fault = 0;
+    assign status_busy = 0;
 
 endmodule
 

@@ -28,7 +28,7 @@ meta:
     #Netgen.LVS: null
     #Checker.LVS: null
 
-DESIGN_NAME: FMD_QNC_Padframe24
+DESIGN_NAME: chip_top
 VERILOG_FILES:
 - dir::../src/chip_top.sv 
 - dir::../src/chip_core.sv 
@@ -43,46 +43,44 @@ VERILOG_DEFINES: [FUNCTIONAL]
 PRIMARY_GDSII_STREAMOUT_TOOL: klayout
 
 # Specify the pad instances for the padring
-PAD_SOUTH: [
-    clk_pad,
-    rst_n_pad,
-
-    "inputs\\[7\\].input_pad",
-    "inputs\\[6\\].input_pad",
-    "vdd_pads\\[0\\].vdd_pad",
-    "vss_pads\\[0\\].vss_pad"
-]
-
-PAD_EAST: [
-    
-    "outputs\\[9\\].output_pad",
-    "outputs\\[8\\].output_pad",
-    "outputs\\[7\\].output_pad",
-    "outputs\\[6\\].output_pad",
-    "outputs\\[5\\].output_pad",
-    "outputs\\[4\\].output_pad"
-    
-]
-
-PAD_NORTH: [
-
-    "iovss_pads\\[0\\].iovss_pad",
-    "iovdd_pads\\[0\\].iovdd_pad",
-    "outputs\\[3\\].output_pad",
-    "outputs\\[2\\].output_pad",
-    "outputs\\[1\\].output_pad",
-    "outputs\\[0\\].output_pad"
-    
-]
-
+# Pins 1-6 on west side (CCW: north to south); LibreLane orders west south-to-north
 PAD_WEST: [
-    
-    "inputs\\[5\\].input_pad",
-    "inputs\\[4\\].input_pad",
-    "inputs\\[3\\].input_pad",
-    "inputs\\[2\\].input_pad",
-    "inputs\\[1\\].input_pad",
-    "inputs\\[0\\].input_pad"
+    uart_tx_pad,    # Pin6
+    uart_rx_pad,    # Pin5
+    user_io_0_pad,  # Pin4
+    uart_clk_pad,   # Pin3
+    sys_clk_pad,    # Pin2
+    rst_pad         # Pin1
+]
+
+# Pins 7-12 on south side (CCW: west to east); LibreLane orders south west-to-east
+PAD_SOUTH: [
+    user_io_1_pad,  # Pin7
+    user_io_2_pad,  # Pin8
+    user_io_3_pad,  # Pin9
+    user_io_4_pad,  # Pin10
+    vdd11_pad,      # Pin11
+    vss12_pad       # Pin12
+]
+
+# Pins 13-18 on east side (CCW: south to north); LibreLane orders east south-to-north
+PAD_EAST: [
+    cs_1_pad,       # Pin13
+    cs_2_pad,       # Pin14
+    spi_miso_pad,   # Pin15
+    spi_mosi_pad,   # Pin16
+    spi_sclk_pad,   # Pin17
+    vss18_pad       # Pin18
+]
+
+# Pins 19,21-25 on north side (CCW: east to west); LibreLane orders north west-to-east
+PAD_NORTH: [
+    iovdd_pad,          # Pin25
+    iovss_pad,          # Pin24
+    status_busy_pad,    # Pin23
+    status_fault_pad,   # Pin22
+    status_unlock_pad,  # Pin21
+    vdd19_pad           # Pin19
 ]
 
 # SDC files
@@ -97,8 +95,8 @@ GND_NETS:
 - VSS
 
 # Clock
-CLOCK_PORT: clk_PAD
-CLOCK_NET: clk_pad/p2c
+CLOCK_PORT: sys_clk_PAD
+CLOCK_NET: sys_clk_pad/p2c
 
 CLOCK_PERIOD: 20
 

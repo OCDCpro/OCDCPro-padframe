@@ -41,9 +41,9 @@ module chip_core (
     assign user_io_2 = counter[2];
     assign user_io_3 = counter[3];
     assign user_io_4 = counter[4];
-    assign cs_1 = 0;
-    assign cs_2 = 0;
-    assign spi_mosi = 0;
+    assign cs_1 = uart_clk;
+    assign cs_2 = rst;
+    assign spi_mosi = spi_miso;
     assign spi_sclk = 0;
     assign status_unlock = 0;
     assign status_fault = 0;

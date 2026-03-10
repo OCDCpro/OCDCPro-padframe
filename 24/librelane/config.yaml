@@ -28,7 +28,7 @@ meta:
     #Netgen.LVS: null
     #Checker.LVS: null
 
-DESIGN_NAME: chip_top
+DESIGN_NAME: hsrmteam1
 VERILOG_FILES:
 - dir::../src/chip_top.sv 
 - dir::../src/chip_core.sv 
@@ -73,13 +73,13 @@ PAD_EAST: [
     vss18_pad       # Pin18
 ]
 
-# Pins 19,21-25 on north side (CCW: east to west); LibreLane orders north west-to-east
+# Pins 19-24 on north side (CCW: east to west); LibreLane orders north west-to-east
 PAD_NORTH: [
-    iovdd_pad,          # Pin25
-    iovss_pad,          # Pin24
-    status_busy_pad,    # Pin23
-    status_fault_pad,   # Pin22
-    status_unlock_pad,  # Pin21
+    iovdd_pad,          # Pin24
+    iovss_pad,          # Pin23
+    status_busy_pad,    # Pin22
+    status_fault_pad,   # Pin21
+    status_unlock_pad,  # Pin20
     vdd19_pad           # Pin19
 ]
 
@@ -90,9 +90,9 @@ FALLBACK_SDC: dir::../src/chip_top.sdc
 
 # Power / ground nets
 VDD_NETS:
-- VDD
+- VDD_PAD
 GND_NETS:
-- VSS
+- VSS_PAD
 
 # Clock
 CLOCK_PORT: sys_clk_PAD

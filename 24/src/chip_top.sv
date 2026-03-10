@@ -3,15 +3,13 @@
 
 `default_nettype none
 
-module chip_top
+module hsrmteam1
 (
     `ifdef USE_POWER_PINS
     inout wire IOVDD_PAD,
     inout wire IOVSS_PAD,
-    inout wire VDD11_PAD,
-    inout wire VSS12_PAD,
-    inout wire VDD19_PAD,
-    inout wire VSS18_PAD,
+    inout wire VDD_PAD,
+    inout wire VSS_PAD,
     `endif
     inout  wire rst_PAD,
     inout  wire sys_clk_PAD,
@@ -57,8 +55,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD)
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD)
         `endif
     );
 
@@ -67,8 +65,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD)
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD)
         `endif
     );
 
@@ -77,8 +75,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD)
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD)
         `endif
     );
 
@@ -87,8 +85,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD11_PAD),
-        .vss    (VSS12_PAD)
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD)
         `endif
     );
 
@@ -97,8 +95,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD)
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD)
         `endif
     );
 
@@ -107,8 +105,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD11_PAD),
-        .vss    (VSS12_PAD)
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD)
         `endif
     );
 
@@ -118,8 +116,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD),
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD),
         `endif
         .p2c    (rst),
         .pad    (rst_PAD)
@@ -130,8 +128,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD),
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD),
         `endif
         .p2c    (sys_clk),
         .pad    (sys_clk_PAD)
@@ -142,8 +140,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD),
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD),
         `endif
         .p2c    (uart_clk),
         .pad    (uart_clk_PAD)
@@ -154,8 +152,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD),
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD),
         `endif
         .c2p    (user_io_0),
         .pad    (user_io_0_PAD)
@@ -166,8 +164,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD),
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD),
         `endif
         .p2c    (uart_rx),
         .pad    (uart_rx_PAD)
@@ -178,8 +176,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD),
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD),
         `endif
         .c2p    (uart_tx),
         .pad    (uart_tx_PAD)
@@ -190,8 +188,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD),
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD),
         `endif
         .c2p    (user_io_1),
         .pad    (user_io_1_PAD)
@@ -202,8 +200,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD),
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD),
         `endif
         .c2p    (user_io_2),
         .pad    (user_io_2_PAD)
@@ -214,8 +212,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD),
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD),
         `endif
         .c2p    (user_io_3),
         .pad    (user_io_3_PAD)
@@ -226,8 +224,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD),
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD),
         `endif
         .c2p    (user_io_4),
         .pad    (user_io_4_PAD)
@@ -238,8 +236,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD),
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD),
         `endif
         .c2p    (cs_1),
         .pad    (cs_1_PAD)
@@ -250,8 +248,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD),
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD),
         `endif
         .c2p    (cs_2),
         .pad    (cs_2_PAD)
@@ -262,8 +260,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD),
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD),
         `endif
         .p2c    (spi_miso),
         .pad    (spi_miso_PAD)
@@ -274,8 +272,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD),
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD),
         `endif
         .c2p    (spi_mosi),
         .pad    (spi_mosi_PAD)
@@ -286,8 +284,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD),
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD),
         `endif
         .c2p    (spi_sclk),
         .pad    (spi_sclk_PAD)
@@ -298,8 +296,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD),
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD),
         `endif
         .c2p    (status_unlock),
         .pad    (status_unlock_PAD)
@@ -310,8 +308,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD),
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD),
         `endif
         .c2p    (status_fault),
         .pad    (status_fault_PAD)
@@ -322,8 +320,8 @@ module chip_top
         `ifdef USE_POWER_PINS
         .iovdd  (IOVDD_PAD),
         .iovss  (IOVSS_PAD),
-        .vdd    (VDD19_PAD),
-        .vss    (VSS18_PAD),
+        .vdd    (VDD_PAD),
+        .vss    (VSS_PAD),
         `endif
         .c2p    (status_busy),
         .pad    (status_busy_PAD)
